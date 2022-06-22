@@ -1,0 +1,32 @@
+## Improved @ConstructorBinding Detection
+
+### @ConstructorBinding with one constructor
+
+https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0.0-M2-Release-Notes#improved-constructorbinding-detection[Release Notes]
+
+#### Given
+[source,java]
+....
+@Component
+class SomeService {}
+
+@PropertySource(prefix="mail")
+@ConstructorBinding
+public Foo {
+  String bar;
+}
+
+@PropertySource(prefix="my")
+@ConstructorBinding
+public class MyProps {
+  // inject spring bean
+  public MyProps(@Autowired Foo foo, @Autowired SomeService bean, String additionalField) {
+
+  }
+}
+....
+
+### Becomes
+
+### @ConstructorBinding with multiple constructors
+...
