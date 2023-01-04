@@ -1,21 +1,25 @@
-This document describes the process of creating a report and automated migration for upgrading a Spring Boot 2.7 application to 3.0.
-It is meant to be used as a reference to contributing a detailed section in the upgrade report and an automated migration recipe to mitigate a change, where possible.
+This document describes the process of creating a report and automated migrations for upgrading a Spring Boot 2.7 application to 3.0.
+It is meant to be used as a reference to contributing a detailed section in the upgrade report and an automated migration recipe to remediate a change, where possible.
 
 == Concept
 Spring Boot Migrator aims to provide a report for Spring Boot 2.7 applications describing all (boot, data, security for now) required changes to upgrade a scanned application to 3.0.
 
 Every change is described in a separate section of the report.
-When a migration recipe exists that can automatically mitigate the change in the scanned application it should be executable from within the report.
+When a migration recipe exists that can automatically remediate the change in the scanned application it should be executable from within the report.
 
-The report sections should provide guidance and additional information on why this change applies to a scanned application and what needs to be done to mitigate the change.
+The report sections should provide guidance and additional information on why this change applies to a scanned application and what needs to be done to remediate the change.
+
+Providing detailed steps for issues labeled `upgrade:boot-report` should always be done before implementing matching issues labeled `upgrade:boot-recipe`.
 
 == Report Section
 A report section is a single section in the Upgrade Report.
-This section describes a single change that was introduced with Spring Boot 3.0.
-Providing detailed information about every change and how to mitigate it is a natural first step before attempting to provide an automated recipe.
+These sections describe a single change that was introduced with Spring Boot 3.0.
+Providing detailed information about every change and how to remediate it is a natural first step before attempting to provide an automated recipe.
+Issues related to a report section are labeled with `upgrade:boot-report`.
 
 === YAML
 Every report section is provided in `YAML` syntax in the https://github.com/spring-projects-experimental/spring-boot-migrator/blob/df117cece6f9bbfdaee92ef6b884b858a7787b44/components/sbm-recipes-boot-upgrade/src/main/resources/recipes/27_30/report/sbu30-report.yaml[sbu30-report.yaml] file.
+This file contains all changes and their description and information on how to remediate the change.
 
 ==== Title
 Every section consists of a `title` of the section. 
@@ -75,6 +79,7 @@ NOTE: Helper should be placed in `org.springframework.sbm.boot.upgrade_27_30.rep
 
 
 ==== Change
+Change describes the change and contains the information from the Release Notes.
 
 [source,yaml]
 ----
@@ -84,14 +89,19 @@ NOTE: Helper should be placed in `org.springframework.sbm.boot.upgrade_27_30.rep
 ----
 
 ==== Sources
+Sources can be used to provide a list of links to resources that provide additional information or to link the Release Note itself.
+
 [source,yaml]
 ----
   sources: 
-    - http://some-link-to-the-relase-note.html
+    - https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/html/howto.html#howto.actuator.sanitize-sensitive-values[Sanitize Sensitive Values^, role="ext-link"]
     - http://some-link-to-some-other-relase-note.html
 ----
 
 ==== Affected
+Affected describes why a change is applicable to the scanned application.
+This section can contain freemarker syntax which uses the data provided by the Helper's `getData` method.
+
 [source,yaml]
 ----
   affected: |-
@@ -106,6 +116,8 @@ NOTE: Helper should be placed in `org.springframework.sbm.boot.upgrade_27_30.rep
 ----
 
 ==== Remediation(s)
+Remediation provides the 
+
 [source,yaml]
 ----
   remediation:
@@ -164,6 +176,7 @@ This section describes how to provide a migration recipe to automatically mitiga
 Not every change can be automatically migrated.
 There are cases where a user decision is required or a migration is too complex to justify the effort of providing an automated recipe.
 But some can certainly be automated.
+Issues related to an automated migration of a change are labeled with `upgrade:boot-report`.
 
 NOTE: Spring Boot Migrator uses Open Rewrite to a large extent and we want to contribute migration recipes back to Open Rewrite.
 Therefore it's important that migration recipes are using plain Open Rewrite Recipes/Visitors whenever possible.
